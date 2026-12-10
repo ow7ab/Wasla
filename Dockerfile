@@ -1,7 +1,7 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package.json bun.lock* package-lock.json* ./
-RUN npm ci || npm install
+RUN if [ -f package-lock.json ]; then npm ci; else npm install --legacy-peer-deps; fi
 COPY . .
 RUN npm run build
 

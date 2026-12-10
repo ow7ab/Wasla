@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AppProvider, useApp } from './contexts/AppContext.tsx';
 import { ToastContainer } from './components/DesignSystem.tsx';
 import { PublicSite } from './pages/PublicSite.tsx';
@@ -9,6 +9,12 @@ import { DashboardShell } from './pages/DashboardShell.tsx';
 function RouterView() {
   const { path, user, authReady, navigate } = useApp();
 
+  useEffect(() => {
+    if (authReady && user && (path === '/login' || path === '/register')) {
+      navigate('/dashboard');
+    }
+  }, [authReady, user, path, navigate]);
+
   if (path.startsWith('/u/')) {
     const slug = path.slice('/u/'.length).split('/')[0] || '';
     return <PublicBioPage slug={slug} />;
@@ -16,16 +22,14 @@ function RouterView() {
 
   if (path === '/login') {
     if (authReady && user) {
-      navigate('/dashboard');
-      return null;
+      return <DashboardShell initialTab="overview" />;
     }
     return <AuthPages mode="login" />;
   }
 
   if (path === '/register') {
     if (authReady && user) {
-      navigate('/dashboard');
-      return null;
+      return <DashboardShell initialTab="overview" />;
     }
     return <AuthPages mode="register" />;
   }
