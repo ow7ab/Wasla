@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --wasla-navy: #17364A;
+    --wasla-blue: #2878C8;
+    --wasla-accent: #4A9DE0;
+    --wasla-canvas: #F6F8FB;
+    --wasla-surface: #FFFFFF;
+    --wasla-text: #172B3A;
+    --wasla-muted: #718096;
+    --wasla-success: #168A62;
+    --wasla-warning: #D69A32;
+    --wasla-error: #D94B55;
+  }
+
+  .dark {
+    --wasla-canvas: #0B1622;
+    --wasla-surface: #112233;
+    --wasla-text: #E6EEF6;
+    --wasla-muted: #94A8BE;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  }
+
+  html[dir="ltr"] body {
+    font-family: "DM Sans", sans-serif;
+  }
+
+  html[dir="ltr"] h1,
+  html[dir="ltr"] h2,
+  html[dir="ltr"] h3,
+  html[dir="ltr"] h4 {
+    font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

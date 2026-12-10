@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wasla_dev
+      POSTGRES_PASSWORD: change_me_in_local_env
+      POSTGRES_DB: wasla_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - wasla_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wasla_dev -d wasla_development"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  wasla-app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      SQL_HOST: postgres
+      SQL_USER: wasla_dev
+      SQL_PASSWORD: change_me_in_local_env
+      SQL_DB_NAME: wasla_development
+      SQL_ADMIN_USER: wasla_dev
+      SQL_ADMIN_PASSWORD: change_me_in_local_env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  wasla_pgdata:

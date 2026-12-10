@@ -1,0 +1,6 @@
+{
+  "name": "WASLA | وصلة",
+  "description": "Full-scale SaaS link management, QR Studio, link-in-bio, and marketing analytics platform built for Sudan and regional growth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
