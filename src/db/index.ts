@@ -14,11 +14,23 @@ export const createPool = () => {
       password: process.env['SQL_PASSWORD'],
       database: process.env['SQL_DB_NAME'],
       max: 10,
+      idleTimeoutMillis: 5000,
       connectionTimeoutMillis: 15000,
+      allowExitOnIdle: true,
     });
 
     global._postgresPool.on('error', (err) => {
-      console.error('Unexpected error on idle SQL pool client:', err);
+      const msg = err instanceof Error ? err.message : String(err);
+      const isIdleRecycle =
+        msg.includes('Connection terminated unexpectedly') ||
+        msg.includes('ECONNRESET') ||
+        msg.includes('EPIPE') ||
+        msg.includes('terminating connection due to administrator command');
+      if (isIdleRecycle) {
+        console.warn('Idle SQL pool client recycled by server; pool will reconnect on next query.');
+      } else {
+        console.error('SQL pool error:', msg);
+      }
     });
   }
   return global._postgresPool;

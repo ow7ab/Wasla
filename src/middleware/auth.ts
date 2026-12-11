@@ -336,23 +336,28 @@ export function requireWorkspacePermission(permission: string) {
           ? Number(queryWsId)
           : undefined;
 
-    const ctx = await resolveWorkspaceAccess(
-      req.authUser.id,
-      rawWsId && Number.isFinite(rawWsId) ? rawWsId : undefined,
-    );
+    try {
+      const ctx = await resolveWorkspaceAccess(
+        req.authUser.id,
+        rawWsId && Number.isFinite(rawWsId) ? rawWsId : undefined,
+      );
 
-    if (!ctx) {
-      res.status(403).json({ error: 'Forbidden: No access to workspace' });
-      return;
+      if (!ctx) {
+        res.status(403).json({ error: 'Forbidden: No access to workspace' });
+        return;
+      }
+
+      if (!roleHasPermission(ctx.roleSlug, permission)) {
+        res.status(403).json({ error: `Forbidden: Missing permission ${permission}` });
+        return;
+      }
+
+      req.workspaceContext = ctx;
+      next();
+    } catch (error) {
+      console.error('Workspace permission check failed:', error instanceof Error ? error.message : error);
+      res.status(500).json({ error: 'Workspace access check failed. Please try again.' });
     }
-
-    if (!roleHasPermission(ctx.roleSlug, permission)) {
-      res.status(403).json({ error: `Forbidden: Missing permission ${permission}` });
-      return;
-    }
-
-    req.workspaceContext = ctx;
-    next();
   };
 }
 
